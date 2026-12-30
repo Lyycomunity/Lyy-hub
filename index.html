@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="description" content="LYY HUB — pusat informasi, dokumentasi, dan pembaruan proyek LYY.">
+  <title>LYY HUB — Official Hub</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b0c;
+      --surface: #121214;
+      --surface-2: #19191c;
+      --line: #29292d;
+      --text: #f5f5f5;
+      --muted: #a1a1aa;
+      --orange: #ff6b00;
+      --orange-soft: rgba(255,107,0,.12);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,11,12,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: .08em; }
+    .logo {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      color: #fff; background: var(--orange); border-radius: 11px;
+      font-size: 15px; font-weight: 950; letter-spacing: -.08em;
+      box-shadow: 0 7px 25px rgba(255,107,0,.2);
+    }
+    .brand small { display: block; color: var(--muted); font-size: 9px; font-weight: 650; letter-spacing: .2em; margin-top: -3px; }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: #b9b9c0; font-size: 13px; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--surface); color: white; border-radius: 10px; padding: 8px 11px; }
+    .hero { padding: 92px 0 75px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      right: -180px; top: -210px; background: rgba(255,107,0,.09); filter: blur(55px); pointer-events: none;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #ff9a55; background: var(--orange-soft); border: 1px solid rgba(255,107,0,.22); border-radius: 99px; padding: 6px 11px; font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; box-shadow: 0 0 12px var(--orange); }
+    h1 { max-width: 760px; margin: 22px 0 15px; font-size: clamp(42px, 8vw, 76px); line-height: 1.02; letter-spacing: -.065em; }
+    .accent { color: var(--orange); }
+    .hero p { max-width: 590px; color: var(--muted); font-size: 16px; margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 17px; border-radius: 11px; border: 1px solid var(--line); font-size: 13px; font-weight: 750; transition: transform .2s, border-color .2s, background .2s; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); border-color: #555; }
+    .btn-primary { color: #fff; background: var(--orange); border-color: var(--orange); }
+    .btn-primary:hover { background: #e96100; border-color: #e96100; }
+    .btn-secondary { background: var(--surface); color: #e5e5e5; }
+    section { padding: 58px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 22px; }
+    .kicker { color: var(--orange); font-size: 11px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.045em; line-height: 1.15; margin: 7px 0 0; }
+    .section-desc { color: var(--muted); font-size: 13px; max-width: 440px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .panel {
+      background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 65%), var(--surface);
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+    }
+    .panel-icon { width: 39px; height: 39px; display: grid; place-items: center; color: var(--orange); background: var(--orange-soft); border-radius: 12px; font-size: 18px; margin-bottom: 18px; }
+    .panel h3 { margin: 0 0 7px; font-size: 16px; }
+    .panel p { margin: 0; color: var(--muted); font-size: 13px; }
+    .statline { display: flex; gap: 8px; align-items: center; color: #b6b6bd; font-size: 12px; margin-top: 18px; }
+    .statline strong { color: var(--orange); }
+    .docs-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 16px; align-items: start; }
+    .doc-list { display: grid; gap: 9px; }
+    .doc-link { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 14px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: #d7d7dc; cursor: pointer; }
+    .doc-link.active { border-color: rgba(255,107,0,.55); background: var(--orange-soft); color: #fff; }
+    .doc-link span:last-child { color: var(--orange); }
+    .doc-content { min-height: 260px; }
+    .doc-content h3 { margin: 0 0 10px; font-size: 19px; }
+    .doc-content p, .doc-content li { color: var(--muted); font-size: 13px; }
+    .doc-content ul { padding-left: 19px; }
+    .codebox { background: #09090a; border: 1px solid var(--line); padding: 13px; border-radius: 10px; color: #ffb27f; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+    .about-box { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: center; }
+    .about-box p { color: var(--muted); font-size: 14px; }
+    .about-mark { min-height: 210px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius); background: radial-gradient(circle at center, rgba(255,107,0,.13), transparent 58%), var(--surface); }
+    .about-mark strong { font-size: clamp(55px, 10vw, 90px); letter-spacing: -.1em; color: var(--orange); }
+    .callout { border: 1px solid rgba(255,107,0,.25); background: linear-gradient(110deg, rgba(255,107,0,.1), rgba(255,107,0,.025)); border-radius: var(--radius); padding: 22px; margin-top: 18px; }
+    .callout strong { display: block; margin-bottom: 4px; }
+    .callout p { margin: 0; color: var(--muted); font-size: 13px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #777780; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .orange-text { color: var(--orange); }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 30px, var(--max)); }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 69px; left: 0; right: 0; padding: 14px 20px 18px; background: #101012; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 4px; }
+      .hero { padding: 70px 0 48px; }
+      .hero p { font-size: 14px; }
+      section { padding: 43px 0; }
+      .section-head { display: block; }
+      .section-desc { margin-top: 10px; }
+      .grid { grid-template-columns: 1fr; }
+      .docs-layout, .about-box { grid-template-columns: 1fr; }
+      .about-mark { min-height: 150px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="LYY HUB beranda">
+        <span class="logo">LYY</span>
+        <span>LYY HUB<small>BY AZAM</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#documentation">Documentation</a>
+        <a href="#about">About LYY</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="wrap hero">
+      <span class="eyebrow"><span class="dot"></span> Official project hub</span>
+      <h1>Welcome to<br><span class="accent">LYY HUB.</span></h1>
+      <p>Satu tempat untuk mengenal proyek LYY, membaca dokumentasi, dan mengikuti informasi pembaruan. Dibuat dengan tampilan simpel, fokus, dan nyaman di perangkat apa pun.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#dashboard">Explore dashboard <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-secondary" href="#documentation">Read documentation</a>
+      </div>
+    </div>
+
+    <section id="dashboard">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">01 / Overview</div><h2>Dashboard</h2></div>
+          <p class="section-desc">Pusat informasi utama LYY HUB. Pilih bagian yang ingin kamu pelajari.</p>
+        </div>
+        <div class="grid">
+          <article class="panel">
+            <div class="panel-icon">◈</div>
+            <h3>Project Overview</h3>
+            <p>Kenali tujuan LYY HUB dan gambaran umum proyek dalam satu halaman.</p>
+            <div class="statline"><strong>01</strong> · Informasi proyek</div>
+          </article>
+          <article class="panel">
+            <div class="panel-icon">⌘</div>
+            <h3>Documentation</h3>
+            <p>Panduan dasar, struktur informasi, dan catatan penggunaan proyek.</p>
+            <div class="statline"><strong>02</strong> · Panduan</div>
+          </article>
+          <article class="panel">
+            <div class="panel-icon">↗</div>
+            <h3>Project Updates</h3>
+            <p>Area untuk mencatat perubahan dan pembaruan LYY dari waktu ke waktu.</p>
+            <div class="statline"><strong>03</strong> · Catatan versi</div>
+          </article>
+        </div>
+        <div class="callout">
+          <strong><span class="orange-text">LYY HUB</span> is being built.</strong>
+          <p>Informasi versi, tautan, dan fitur dapat diperbarui melalui file HTML ini.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="documentation">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">02 / Learn</div><h2>Documentation</h2></div>
+          <p class="section-desc">Dokumentasi ringkas untuk membantu pengunjung memahami struktur website.</p>
+        </div>
+        <div class="docs-layout">
+          <div class="doc-list" role="tablist" aria-label="Topik dokumentasi">
+            <button class="doc-link active" role="tab" aria-selected="true" data-doc="start"><span>Getting started</span><span>↗</span></button>
+            <button class="doc-link" role="tab" aria-selected="false" data-doc="structure"><span>Website structure</span><span>↗</span></button>
+            <button class="doc-link" role="tab" aria-selected="false" data-doc="updates"><span>Updates & versions</span><span>↗</span></button>
+            <button class="doc-link" role="tab" aria-selected="false" data-doc="publish"><span>Publish website</span><span>↗</span></button>
+          </div>
+          <article class="panel doc-content" id="docContent" role="tabpanel" aria-live="polite">
+            <h3>Getting started</h3>
+            <p>LYY HUB adalah website statis. Kamu bisa membukanya langsung di browser dan mengubah kontennya melalui file <strong>index.html</strong>.</p>
+            <ul><li>Gunakan menu atas untuk berpindah halaman.</li><li>Website ini tidak memerlukan database atau server khusus.</li><li>Pastikan informasi dan tautan yang ditambahkan sudah benar.</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">03 / Identity</div><h2>About LYY</h2></div>
+          <p class="section-desc">Tentang identitas dan arah pengembangan LYY HUB.</p>
+        </div>
+        <div class="about-box">
+          <div>
+            <h3 style="font-size:22px; margin:0;">Simple interface. <span class="accent">Clear direction.</span></h3>
+            <p>LYY HUB by Azam merupakan pusat informasi untuk proyek LYY. Website ini dirancang dengan pendekatan minimal: navigasi jelas, warna kontras, dan konten yang mudah dibaca di layar kecil maupun besar.</p>
+            <p>Halaman ini dapat dikembangkan lebih lanjut dengan informasi resmi, changelog, panduan, dan kanal dukungan yang kamu kelola.</p>
+          </div>
+          <div class="about-mark" aria-label="Logo LYY"><strong>LYY</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> <span class="orange-text">LYY HUB</span> by Azam.</span>
+      <span>Built for clarity · Black / Orange edition</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(opened));
+      menuBtn.textContent = opened ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    const docs = {
+      start: {
+        title: 'Getting started',
+        body: '<p>LYY HUB adalah website statis. Kamu bisa membukanya langsung di browser dan mengubah kontennya melalui file <strong>index.html</strong>.</p><ul><li>Gunakan menu atas untuk berpindah halaman.</li><li>Website ini tidak memerlukan database atau server khusus.</li><li>Pastikan informasi dan tautan yang ditambahkan sudah benar.</li></ul>'
+      },
+      structure: {
+        title: 'Website structure',
+        body: '<p>Seluruh tampilan, gaya, dan interaksi disimpan dalam satu file HTML.</p><ul><li><strong>HTML</strong> mengatur konten dan bagian halaman.</li><li><strong>CSS</strong> mengatur tema hitam-oranye dan responsivitas.</li><li><strong>JavaScript</strong> mengatur menu mobile dan tab dokumentasi.</li></ul>'
+      },
+      updates: {
+        title: 'Updates & versions',
+        body: '<p>Gunakan bagian ini sebagai panduan untuk mencatat riwayat pengembangan.</p><ul><li>Tambahkan nomor versi dan tanggal rilis.</li><li>Tulis perubahan yang benar-benar sudah diterapkan.</li><li>Hindari mencantumkan fitur yang belum tersedia seolah-olah sudah aktif.</li></ul><div class="codebox">Current website template: 1.0.0</div>'
+      },
+      publish: {
+        title: 'Publish website',
+        body: '<p>Website ini bisa dipublikasikan melalui GitHub Pages.</p><ul><li>Buat repository baru di GitHub.</li><li>Unggah file ini dengan nama <strong>index.html</strong> ke folder utama repository.</li><li>Buka Settings → Pages, lalu pilih deploy dari branch utama.</li></ul><p>Setelah proses publikasi selesai, GitHub akan menampilkan alamat website kamu.</p>'
+      }
+    };
+    document.querySelectorAll('[data-doc]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-doc]').forEach(item => {
+          item.classList.remove('active');
+          item.setAttribute('aria-selected', 'false');
+        });
+        button.classList.add('active');
+        button.setAttribute('aria-selected', 'true');
+        const doc = docs[button.dataset.doc];
+        document.getElementById('docContent').innerHTML = `<h3>${doc.title}</h3>${doc.body}`;
+      });
+    });
+
+    const sections = [...document.querySelectorAll('main section')];
+    const navItems = [...document.querySelectorAll('.nav-links a')];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navItems.forEach(item => item.classList.toggle('active', item.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(section => observer.observe(section));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
